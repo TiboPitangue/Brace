@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brace — Pizzeria au feu de bois · Lyon</title>
+  <meta name="description" content="Pizzeria napolitaine au feu de bois à Lyon. Pâte fermentée 72 heures, San Marzano, mozzarella de Campanie, four à 450°C." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+  <style>
+    /* ─────────────────────────────────────────────
+       TOKENS
+       ───────────────────────────────────────────── */
+    :root {
+      --bg:        oklch(0.962 0.012 70);
+      --bg-soft:   oklch(0.928 0.014 68);
+      --bg-warm:   oklch(0.895 0.018 65);
+      --ink:       oklch(0.185 0.018 30);
+      --ink-soft:  oklch(0.42 0.018 30);
+      --ink-mute:  oklch(0.62 0.014 35);
+      --line:      oklch(0.86 0.014 65);
+      --line-soft: oklch(0.91 0.012 68);
+      --accent:    oklch(0.38 0.135 25);   /* oxblood */
+      --accent-2:  oklch(0.55 0.18 38);    /* ember */
+      --accent-3:  oklch(0.72 0.16 65);    /* warm gold */
+      --dark:      oklch(0.155 0.018 30);
+      --light:     oklch(0.96 0.018 70);
+
+      --radius-sm: 6px;
+      --radius:    12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+      --container: 1280px;
+      --gutter:    clamp(20px, 4vw, 64px);
+
+      --text-xs:    clamp(0.74rem, 0.7rem + 0.2vw, 0.82rem);
+      --text-sm:    clamp(0.86rem, 0.82rem + 0.2vw, 0.95rem);
+      --text-base:  clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --text-lg:    clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --text-xl:    clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+      --text-2xl:   clamp(2rem, 1.6rem + 2vw, 3.2rem);
+      --text-3xl:   clamp(2.6rem, 2rem + 3.2vw, 4.8rem);
+      --text-hero:  clamp(4.5rem, 3rem + 12vw, 14rem);
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET
+       ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "ss01", "tnum";
+      font-variant-numeric: tabular-nums;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: var(--text-base);
+      font-weight: 380;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: transparent; color: inherit; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAV — visible from first load (light on dark hero, dark on cream)
+       ───────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 18px 0;
+      color: var(--light);
+      transition:
+        background-color .4s var(--ease-out),
+        backdrop-filter .4s var(--ease-out),
+        padding .4s var(--ease-out),
+        border-color .4s var(--ease-out),
+        color .4s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    .nav__row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px;
+    }
+    .brand {
+      font-weight: 720;
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+      color: var(--light);
+      display: inline-flex; align-items: baseline; gap: 8px;
+      transition: color .4s var(--ease-out);
+    }
+    .brand::after {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 16px var(--accent-2);
+      align-self: center;
+    }
+    .nav__links {
+      display: flex; gap: 30px;
+      font-size: var(--text-sm);
+      font-weight: 460;
+    }
+    .nav__links a {
+      position: relative;
+      color: oklch(0.88 0.02 60);
+      transition: color .3s var(--ease-out);
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 100%; bottom: -6px;
+      height: 1.5px;
+      background: var(--accent-2);
+      transition: right .35s var(--ease-out), background-color .4s var(--ease-out);
+    }
+    .nav__links a:hover { color: var(--light); }
+    .nav__links a:hover::after { right: 0; }
+    .nav__phone {
+      font-size: var(--text-sm);
+      font-weight: 520;
+      color: var(--light);
+      padding: 9px 16px;
+      border: 1px solid oklch(0.95 0.018 70 / 0.4);
+      border-radius: 999px;
+      transition: background-color .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out);
+    }
+    .nav__phone:hover {
+      background: var(--light);
+      color: var(--dark);
+      border-color: var(--light);
+    }
+
+    /* Scrolled state — flip to dark on cream */
+    .nav.is-scrolled {
+      background: oklch(0.962 0.012 70 / 0.85);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      padding: 12px 0;
+      border-bottom-color: var(--line-soft);
+      color: var(--ink);
+    }
+    .nav.is-scrolled .brand { color: var(--ink); }
+    .nav.is-scrolled .nav__links a { color: var(--ink-soft); }
+    .nav.is-scrolled .nav__links a:hover { color: var(--ink); }
+    .nav.is-scrolled .nav__links a::after { background: var(--accent); }
+    .nav.is-scrolled .nav__phone {
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .nav.is-scrolled .nav__phone:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .nav__links { display: none; }
+      .nav__phone { padding: 8px 12px; font-size: 0.82rem; }
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO
+       ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background: var(--dark);
+      color: var(--light);
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: clamp(40px, 8vw, 100px);
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=2200&q=85&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(0.55) saturate(1.1);
+      transform: scale(1.05);
+      animation: heroDrift 32s var(--ease-out) infinite alternate;
+    }
+    .hero__bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(80% 60% at 50% 100%, oklch(0.155 0.04 30 / 0.7), transparent 70%),
+        linear-gradient(180deg, oklch(0.155 0.018 30 / 0.6) 0%, transparent 30%, oklch(0.155 0.018 30 / 0.85) 100%);
+    }
+    @keyframes heroDrift {
+      0%   { transform: scale(1.05) translate3d(0, 0, 0); }
+      100% { transform: scale(1.12) translate3d(0, -2%, 0); }
+    }
+    .hero__inner {
+      position: relative; z-index: 2;
+    }
+    .hero__kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: var(--text-sm);
+      font-weight: 460;
+      color: oklch(0.78 0.05 70);
+      margin-bottom: clamp(20px, 3vw, 36px);
+      opacity: 0; transform: translateY(8px);
+      animation: rise .9s var(--ease-out) .2s forwards;
+    }
+    .hero__kicker::before {
+      content: "";
+      width: 32px; height: 1px; background: var(--accent-2);
+    }
+    .hero__title {
+      font-size: var(--text-hero);
+      font-weight: 720;
+      line-height: 0.85;
+      letter-spacing: -0.055em;
+      margin: 0;
+      color: var(--light);
+      opacity: 0; transform: translateY(20px);
+      animation: rise 1s var(--ease-out) .35s forwards;
+    }
+    .hero__title em {
+      font-style: italic;
+      font-weight: 380;
+      color: var(--accent-2);
+    }
+    .hero__sub {
+      margin-top: clamp(22px, 3vw, 38px);
+      max-width: 56ch;
+      font-size: var(--text-lg);
+      color: oklch(0.85 0.022 60);
+      font-weight: 380;
+      opacity: 0; transform: translateY(12px);
+      animation: rise 1s var(--ease-out) .55s forwards;
+    }
+    .hero__cta {
+      margin-top: clamp(28px, 4vw, 48px);
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; transform: translateY(12px);
+      animation: rise 1s var(--ease-out) .75s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px;
+      font-weight: 500;
+      font-size: var(--text-sm);
+      border-radius: 999px;
+      transition: transform .3s var(--ease-out), background-color .3s var(--ease-out), color .3s var(--ease-out), box-shadow .3s var(--ease-out);
+      will-change: transform;
+      cursor: pointer;
+    }
+    .btn--primary {
+      background: var(--light);
+      color: var(--dark);
+    }
+    .btn--primary:hover {
+      background: var(--accent-2);
+      color: var(--light);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px -10px oklch(0.55 0.18 38 / 0.6);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--light);
+      border: 1px solid oklch(0.95 0.018 70 / 0.4);
+    }
+    .btn--ghost:hover {
+      background: oklch(0.95 0.018 70 / 0.1);
+      border-color: var(--light);
+    }
+    .btn__arrow { transition: transform .35s var(--ease-out); }
+    .btn:hover .btn__arrow { transform: translateX(4px); }
+
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+    .hero__meta {
+      position: absolute;
+      right: var(--gutter); bottom: clamp(40px, 8vw, 100px);
+      z-index: 2;
+      text-align: right;
+      font-size: var(--text-xs);
+      color: oklch(0.75 0.03 70);
+      max-width: 240px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: rise 1s var(--ease-out) 1s forwards;
+    }
+    .hero__meta strong {
+      display: block;
+      font-weight: 460;
+      color: oklch(0.92 0.02 70);
+      font-size: var(--text-sm);
+      margin-bottom: 2px;
+    }
+    @media (max-width: 760px) {
+      .hero__meta { display: none; }
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION GENERIC
+       ───────────────────────────────────────────── */
+    .section {
+      padding: clamp(80px, 12vw, 160px) 0;
+      position: relative;
+    }
+    .section--bg-soft { background: var(--bg-soft); }
+    .section--dark { background: var(--dark); color: oklch(0.94 0.018 70); }
+
+    .section__head {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(24px, 5vw, 80px);
+      margin-bottom: clamp(50px, 7vw, 90px);
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      .section__head { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .section__label {
+      font-size: var(--text-sm);
+      color: var(--accent);
+      font-weight: 460;
+      display: inline-flex; align-items: center; gap: 12px;
+      letter-spacing: 0.02em;
+    }
+    .section__label::before {
+      content: "";
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .section--dark .section__label { color: var(--accent-2); }
+    .section--dark .section__label::before { background: var(--accent-2); }
+    .section__title {
+      font-size: var(--text-3xl);
+      font-weight: 660;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 14px 0 0;
+    }
+    .section__title em {
+      font-style: italic; font-weight: 320; color: var(--accent);
+    }
+    .section--dark .section__title em { color: var(--accent-2); }
+    .section__lede {
+      font-size: var(--text-lg);
+      color: var(--ink-soft);
+      max-width: 58ch;
+      font-weight: 380;
+    }
+    .section--dark .section__lede { color: oklch(0.8 0.02 60); }
+
+    /* ─────────────────────────────────────────────
+       SIGNATURES
+       ───────────────────────────────────────────── */
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(18px, 2vw, 28px);
+    }
+    .pizza-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      isolation: isolate;
+      transition: transform .55s var(--ease-out), box-shadow .55s var(--ease-out);
+      will-change: transform;
+      display: flex; flex-direction: column;
+    }
+    .pizza-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px -30px oklch(0.18 0.05 30 / 0.35);
+    }
+    .pizza-card__media {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--bg-warm);
+      position: relative;
+    }
+    .pizza-card__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .9s var(--ease-out), filter .55s var(--ease-out);
+      transform: scale(1.02);
+    }
+    .pizza-card:hover .pizza-card__img {
+      transform: scale(1.1);
+      filter: saturate(1.1);
+    }
+    .pizza-card__media::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, oklch(0.18 0.04 30 / 0.55) 100%);
+      opacity: 0;
+      transition: opacity .55s var(--ease-out);
+    }
+    .pizza-card:hover .pizza-card__media::after { opacity: 1; }
+    .pizza-card__price {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: oklch(0.96 0.018 70 / 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-weight: 520;
+      font-size: var(--text-sm);
+      padding: 7px 12px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+      z-index: 2;
+    }
+    .pizza-card__body {
+      padding: 22px 22px 26px;
+      flex: 1;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pizza-card__name {
+      font-size: var(--text-lg);
+      font-weight: 580;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .pizza-card__name em {
+      font-style: italic;
+      font-weight: 380;
+      color: var(--ink-mute);
+      font-size: 0.78em;
+      margin-left: 4px;
+    }
+    .pizza-card__ingredients {
+      font-size: var(--text-sm);
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .pizza-card__tag {
+      align-self: flex-start;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ─────────────────────────────────────────────
+       FULL MENU LIST (clickable items → modal)
+       ───────────────────────────────────────────── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 90px);
+      margin-top: clamp(80px, 10vw, 140px);
+    }
+    @media (max-width: 820px) {
+      .menu-grid { grid-template-columns: 1fr; gap: 60px; }
+    }
+    .menu-col__title {
+      font-size: var(--text-lg);
+      font-weight: 580;
+      letter-spacing: -0.02em;
+      padding-bottom: 14px;
+      margin: 0 0 8px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .menu-col__title span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 460;
+    }
+    .menu-list {
+      list-style: none;
+      padding: 0; margin: 0;
+    }
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      grid-template-rows: auto auto;
+      column-gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-soft);
+      transition: padding-left .4s var(--ease-out);
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+    .menu-item::before {
+      content: "";
+      position: absolute;
+      left: -14px; top: 27px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity .4s var(--ease-out), transform .4s var(--ease-out);
+    }
+    .menu-item:hover,
+    .menu-item:focus-visible { padding-left: 14px; outline: none; }
+    .menu-item:hover::before,
+    .menu-item:focus-visible::before { opacity: 1; transform: translateX(0); }
+    .menu-item:hover .menu-item__name,
+    .menu-item:focus-visible .menu-item__name { color: var(--accent); }
+    .menu-item:hover .menu-item__plus,
+    .menu-item:focus-visible .menu-item__plus {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .menu-item__name {
+      font-size: var(--text-base);
+      font-weight: 520;
+      letter-spacing: -0.015em;
+      margin: 0;
+      transition: color .3s var(--ease-out);
+    }
+    .menu-item__price {
+      font-size: var(--text-base);
+      font-weight: 460;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .menu-item__plus {
+      grid-row: 1;
+      align-self: center;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--light);
+      display: grid; place-items: center;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transform: scale(0.6) rotate(-90deg);
+      transition: opacity .35s var(--ease-out), transform .45s var(--ease-out);
+    }
+    .menu-item__ingredients {
+      grid-column: 1 / -1;
+      font-size: var(--text-sm);
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+      line-height: 1.5;
+    }
+    .menu-note {
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: var(--text-sm);
+      color: var(--ink-mute);
+      max-width: 70ch;
+    }
+
+    /* ─────────────────────────────────────────────
+       PIZZA MODAL
+       ───────────────────────────────────────────── */
+    .pizza-modal {
+      border: 0;
+      padding: 0;
+      background: var(--bg);
+      border-radius: var(--radius-xl);
+      max-width: min(940px, 92vw);
+      width: 100%;
+      max-height: 92vh;
+      overflow: hidden;
+      box-shadow: 0 50px 100px -30px oklch(0.12 0.05 30 / 0.55);
+      color: var(--ink);
+    }
+    .pizza-modal[open] {
+      animation: modalIn .45s var(--ease-out);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pizza-modal::backdrop {
+      background: oklch(0.12 0.025 30 / 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: backdropIn .45s var(--ease-out);
+    }
+    @keyframes backdropIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .pizza-modal__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+    @media (max-width: 720px) {
+      .pizza-modal__inner { grid-template-columns: 1fr; }
+      .pizza-modal { max-height: 90vh; overflow-y: auto; }
+    }
+    .pizza-modal__media {
+      background: var(--bg-warm);
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+    }
+    .pizza-modal__media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+    .pizza-modal__media::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, oklch(0.12 0.025 30 / 0.2) 0%, transparent 30%);
+    }
+    .pizza-modal__content {
+      padding: clamp(28px, 4vw, 52px);
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .pizza-modal__category {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pizza-modal__category::before {
+      content: "";
+      width: 18px; height: 1px;
+      background: var(--accent);
+    }
+    .pizza-modal__title {
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.8rem);
+      font-weight: 660;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      margin: 0;
+    }
+    .pizza-modal__tagline {
+      font-style: italic;
+      color: var(--ink-mute);
+      font-size: var(--text-lg);
+      margin: 8px 0 0;
+      font-weight: 380;
+    }
+    .pizza-modal__divider {
+      height: 1px;
+      background: var(--line);
+      margin: 26px 0 20px;
+    }
+    .pizza-modal__label {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+    .pizza-modal__ingredients {
+      font-size: var(--text-base);
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .pizza-modal__foot {
+      display: flex; align-items: end; justify-content: space-between;
+      margin-top: 30px;
+      gap: 20px;
+    }
+    .pizza-modal__price {
+      font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+      font-weight: 620;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .pizza-modal__price-label {
+      display: block;
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .pizza-modal__cta {
+      padding: 12px 22px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: background-color .3s var(--ease-out), transform .3s var(--ease-out);
+    }
+    .pizza-modal__cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+    .pizza-modal__close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: oklch(0.96 0.018 70 / 0.92);
+      color: var(--ink);
+      display: grid; place-items: center;
+      font-size: 22px; line-height: 1;
+      transition: background-color .25s, color .25s, transform .35s var(--ease-out);
+      z-index: 3;
+      backdrop-filter: blur(8px);
+    }
+    .pizza-modal__close:hover {
+      background: var(--ink);
+      color: var(--bg);
+      transform: rotate(90deg);
+    }
+
+    /* ─────────────────────────────────────────────
+       PRATIQUE — new layout
+       ───────────────────────────────────────────── */
+    .info-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 4vw, 60px);
+      align-items: stretch;
+      margin-bottom: clamp(40px, 5vw, 70px);
+    }
+    @media (max-width: 900px) {
+      .info-layout { grid-template-columns: 1fr; }
+    }
+
+    .info-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 520px;
+      background: var(--bg-warm);
+      isolation: isolate;
+    }
+    @media (max-width: 900px) {
+      .info-visual { min-height: 380px; }
+    }
+    .info-visual__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute; inset: 0;
+      transition: transform 1.2s var(--ease-out);
+    }
+    .info-visual:hover .info-visual__img {
+      transform: scale(1.04);
+    }
+    .info-visual__badge {
+      position: absolute;
+      top: 20px; left: 20px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: oklch(0.18 0.025 30 / 0.75);
+      backdrop-filter: blur(14px);
+      color: var(--light);
+      font-size: 0.8rem;
+      font-weight: 460;
+      letter-spacing: 0.02em;
+      z-index: 2;
+    }
+    .info-visual__badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: oklch(0.7 0.18 145);
+      box-shadow: 0 0 12px oklch(0.7 0.18 145);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.15); }
+    }
+    .info-visual__caption {
+      position: absolute;
+      bottom: 22px; left: 22px;
+      right: 22px;
+      z-index: 2;
+      color: var(--light);
+      font-size: var(--text-sm);
+      font-weight: 460;
+      letter-spacing: -0.01em;
+    }
+    .info-visual::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, oklch(0.12 0.025 30 / 0.7) 100%);
+      z-index: 1;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border-radius: var(--radius-xl);
+      padding: clamp(28px, 4vw, 50px);
+      border: 1px solid var(--line-soft);
+      display: flex; flex-direction: column;
+      gap: clamp(26px, 3vw, 36px);
+    }
+    .info-card__phone-block {
+      padding-bottom: clamp(22px, 2.5vw, 30px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .info-card__label {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .info-card__phone {
+      font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.2rem);
+      font-weight: 660;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+      display: inline-flex; align-items: center; gap: 14px;
+      transition: color .3s var(--ease-out);
+    }
+    .info-card__phone-arrow {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--light);
+      display: grid; place-items: center;
+      font-size: 12px;
+      transition: transform .35s var(--ease-out), background-color .3s var(--ease-out);
+    }
+    .info-card__phone:hover { color: var(--accent); }
+    .info-card__phone:hover .info-card__phone-arrow {
+      transform: translateX(3px) rotate(-45deg);
+      background: var(--ink);
+    }
+    .info-card__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    @media (max-width: 540px) {
+      .info-card__row { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .info-card__value {
+      font-size: var(--text-base);
+      font-weight: 460;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .info-card__value a {
+      border-bottom: 1.5px solid var(--line);
+      transition: color .25s, border-color .25s;
+      padding-bottom: 2px;
+    }
+    .info-card__value a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .info-card__sub {
+      font-size: var(--text-sm);
+      color: var(--ink-mute);
+      margin: 6px 0 0;
+    }
+    .info-card__hours {
+      border-top: 1px solid var(--line-soft);
+      padding-top: clamp(22px, 2.5vw, 30px);
+    }
+
+    .hours-table { margin-top: 4px; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: var(--text-base);
+    }
+    .hours-row:last-child { border-bottom: 0; }
+    .hours-row__day { color: var(--ink-soft); }
+    .hours-row__hours { color: var(--ink); font-weight: 460; letter-spacing: -0.01em; }
+    .hours-row--closed .hours-row__hours { color: var(--accent); font-style: italic; }
+
+    .map-block {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--bg-warm);
+      position: relative;
+      isolation: isolate;
+    }
+    .map-frame {
+      display: block;
+      width: 100%;
+      height: clamp(380px, 50vw, 520px);
+      border: 0;
+      filter: grayscale(0.1) contrast(1.02);
+      transition: filter .5s var(--ease-out);
+    }
+    .map-block:hover .map-frame {
+      filter: grayscale(0) contrast(1);
+    }
+    .map-block__pin {
+      position: absolute;
+      bottom: 22px; left: 22px;
+      background: var(--ink);
+      color: var(--light);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 460;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 30px -10px oklch(0.12 0.04 30 / 0.4);
+      z-index: 2;
+      pointer-events: none;
+    }
+    @media (max-width: 540px) {
+      .map-block__pin {
+        bottom: 14px; left: 14px;
+        font-size: 0.78rem;
+        padding: 8px 12px;
+      }
+    }
+    .map-block__pin::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    /* ─────────────────────────────────────────────
+       AVIS
+       ───────────────────────────────────────────── */
+    .reviews-header {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 30px; flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    .reviews-score {
+      display: flex; align-items: center; gap: 18px;
+    }
+    .reviews-score__big {
+      font-size: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+      font-weight: 580;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--light);
+    }
+    .reviews-score__meta {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .reviews-score__stars { color: var(--accent-3); font-size: 1.1rem; letter-spacing: 2px; }
+    .reviews-score__count { font-size: var(--text-sm); color: oklch(0.75 0.02 60); }
+    .reviews-source {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: var(--text-sm); color: oklch(0.78 0.02 60);
+    }
+    .google-g {
+      width: 22px; height: 22px;
+      display: inline-grid; place-items: center;
+      border-radius: 50%;
+      background: var(--light);
+      color: oklch(0.4 0.18 25);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .review-card {
+      padding: 26px 24px 28px;
+      border-radius: var(--radius-lg);
+      background: oklch(0.21 0.022 30);
+      border: 1px solid oklch(0.28 0.022 30);
+      transition: transform .4s var(--ease-out), border-color .4s var(--ease-out), background-color .4s var(--ease-out);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .review-card:hover {
+      transform: translateY(-3px);
+      border-color: oklch(0.4 0.05 30);
+      background: oklch(0.24 0.025 30);
+    }
+    .review-card__head {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 580;
+      font-size: 0.95rem;
+      color: var(--light);
+      letter-spacing: -0.02em;
+    }
+    .review-meta {
+      display: flex; flex-direction: column; gap: 2px;
+      flex: 1;
+    }
+    .review-name { font-size: var(--text-sm); font-weight: 520; color: var(--light); }
+    .review-date { font-size: 0.78rem; color: oklch(0.7 0.02 60); }
+    .review-stars {
+      color: var(--accent-3);
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+    }
+    .review-stars .dim { color: oklch(0.4 0.02 60); }
+    .review-text {
+      font-size: var(--text-sm);
+      color: oklch(0.86 0.018 60);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .av-1 { background: oklch(0.5 0.14 25); }
+    .av-2 { background: oklch(0.55 0.12 50); }
+    .av-3 { background: oklch(0.45 0.1 180); }
+    .av-4 { background: oklch(0.55 0.13 130); }
+    .av-5 { background: oklch(0.5 0.14 320); }
+    .av-6 { background: oklch(0.55 0.12 75); }
+
+    /* ─────────────────────────────────────────────
+       PHOTOS
+       ───────────────────────────────────────────── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 140px;
+      gap: 14px;
+    }
+    .gal-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--bg-warm);
+    }
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .9s var(--ease-out), filter .55s var(--ease-out);
+      transform: scale(1.02);
+    }
+    .gal-item:hover img {
+      transform: scale(1.1);
+      filter: saturate(1.15) brightness(1.02);
+    }
+    .gal-item::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, oklch(0.18 0.04 30 / 0.6) 100%);
+      opacity: 0;
+      transition: opacity .5s var(--ease-out);
+    }
+    .gal-item:hover::after { opacity: 1; }
+    .gal-caption {
+      position: absolute;
+      bottom: 14px; left: 16px;
+      color: var(--light);
+      font-size: var(--text-sm);
+      font-weight: 460;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+      z-index: 2;
+    }
+    .gal-item:hover .gal-caption {
+      opacity: 1; transform: translateY(0);
+    }
+    .g1 { grid-column: span 3; grid-row: span 3; }
+    .g2 { grid-column: span 3; grid-row: span 3; }
+    .g3 { grid-column: span 2; grid-row: span 2; }
+    .g4 { grid-column: span 2; grid-row: span 2; }
+    .g5 { grid-column: span 2; grid-row: span 2; }
+    .g6 { grid-column: span 6; grid-row: span 2; }
+
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 110px; }
+      .g1 { grid-column: span 4; grid-row: span 2; }
+      .g2 { grid-column: span 4; grid-row: span 2; }
+      .g3 { grid-column: span 2; grid-row: span 2; }
+      .g4 { grid-column: span 2; grid-row: span 2; }
+      .g5 { grid-column: span 2; grid-row: span 2; }
+      .g6 { grid-column: span 4; grid-row: span 2; }
+    }
+    @media (max-width: 560px) {
+      .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; }
+      .gallery > * { grid-column: span 1 !important; grid-row: span 1 !important; }
+      .g1 { grid-column: span 2 !important; grid-row: span 2 !important; }
+      .g2 { grid-column: span 2 !important; grid-row: span 2 !important; }
+      .g6 { grid-column: span 2 !important; }
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+       ───────────────────────────────────────────── */
+    .footer {
+      background: var(--dark);
+      color: oklch(0.85 0.018 60);
+      padding: clamp(60px, 8vw, 110px) 0 36px;
+    }
+    .footer__row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid oklch(0.28 0.022 30);
+    }
+    @media (max-width: 760px) {
+      .footer__row { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .footer__brand {
+      font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem);
+      font-weight: 680;
+      letter-spacing: -0.055em;
+      line-height: 0.9;
+      color: var(--light);
+      margin: 0 0 18px;
+    }
+    .footer__tag {
+      font-size: var(--text-sm);
+      color: oklch(0.7 0.02 60);
+      max-width: 38ch;
+    }
+    .footer__col h4 {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: oklch(0.65 0.02 60);
+      font-weight: 500;
+      margin: 0 0 16px;
+    }
+    .footer__col p, .footer__col a {
+      font-size: var(--text-sm);
+      color: oklch(0.88 0.018 60);
+      margin: 0 0 6px;
+      line-height: 1.5;
+    }
+    .footer__col a { transition: color .25s var(--ease-out); }
+    .footer__col a:hover { color: var(--accent-2); }
+    .footer__bottom {
+      padding-top: 30px;
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem;
+      color: oklch(0.55 0.02 60);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ─────────────────────────────────────────────
+       REVEAL ON SCROLL
+       ───────────────────────────────────────────── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+      will-change: opacity, transform;
+    }
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-reveal-delay="1"] { transition-delay: .08s; }
+    [data-reveal-delay="2"] { transition-delay: .16s; }
+    [data-reveal-delay="3"] { transition-delay: .24s; }
+    [data-reveal-delay="4"] { transition-delay: .32s; }
+    [data-reveal-delay="5"] { transition-delay: .4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─────────── NAV ─────────── -->
+  <header class="nav" id="nav">
+    <div class="container nav__row">
+      <a href="#accueil" class="brand">Brace</a>
+      <nav class="nav__links">
+        <a href="#carte">La carte</a>
+        <a href="#pratique">Pratique</a>
+        <a href="#avis">Avis</a>
+        <a href="#photos">Photos</a>
+      </nav>
+      <a href="tel:+33788445511" class="nav__phone">07 88 44 55 11</a>
+    </div>
+  </header>
+
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero" id="accueil">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="hero__kicker">Pizzeria napolitaine · Lyon 1er</p>
+      <h1 class="hero__title">Brace<em>.</em></h1>
+      <p class="hero__sub">
+        Une pâte fermentée 72 heures, cuite 90 secondes dans un four à 450°C.
+        Tomates San Marzano, mozzarella de Campanie, huile d'olive de Sicile.
+        On fait simple, on fait juste.
+      </p>
+      <div class="hero__cta">
+        <a href="#carte" class="btn btn--primary">
+          Voir la carte
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="tel:+33788445511" class="btn btn--ghost">Réserver une table</a>
+      </div>
+    </div>
+    <aside class="hero__meta" aria-label="Adresse">
+      <strong>14 rue des Capucins</strong>
+      69001 Lyon · Ouvert ce soir 19h–23h
+    </aside>
+  </section>
+
+  <!-- ─────────── CARTE ─────────── -->
+  <section class="section" id="carte">
+    <div class="container">
+      <header class="section__head">
+        <div data-reveal>
+          <span class="section__label">La carte</span>
+          <h2 class="section__title">Six signatures,<br>quinze classiques.</h2>
+        </div>
+        <p class="section__lede" data-reveal data-reveal-delay="1">
+          Notre carte change peu : on préfère affiner que multiplier. Toutes les pizzas
+          sont préparées à la commande sur une pâte unique, fermentée trois jours.
+          Disponibles en sans gluten sur demande. <strong style="color:var(--ink); font-weight:500;">Cliquez sur une pizza</strong> pour en voir le détail.
+        </p>
+      </header>
+
+      <!-- Signature pizza cards -->
+      <div class="signatures">
+
+        <article class="pizza-card" data-reveal>
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">14&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Pizza_Margherita_stu_spivack.jpg/1280px-Pizza_Margherita_stu_spivack.jpg"
+                 alt="Pizza Margherita au four à bois, basilic frais" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Margherita <em>la classique</em></h3>
+            <p class="pizza-card__ingredients">San Marzano DOP, fior di latte, basilic frais, huile d'olive extra vierge.</p>
+            <span class="pizza-card__tag">Signature</span>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-reveal data-reveal-delay="1">
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">19&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="./images/bufala.png"
+                 alt="Pizza Bufala avec mozzarella di bufala et tomates cerises" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Bufala <em>la généreuse</em></h3>
+            <p class="pizza-card__ingredients">San Marzano, mozzarella di bufala campana DOP, tomates cerises confites, basilic.</p>
+            <span class="pizza-card__tag">Best-seller</span>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-reveal data-reveal-delay="2">
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">17&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="./images/diavola.jpg"
+                 alt="Pizza Diavola au salami piquant de Calabre" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Diavola <em>la piquante</em></h3>
+            <p class="pizza-card__ingredients">San Marzano, fior di latte, salami piquant de Calabre, huile pimentée maison.</p>
+            <span class="pizza-card__tag">Piquant</span>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-reveal data-reveal-delay="3">
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">20&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="./images/tartufata.jpg"
+                 alt="Pizza Tartufata aux champignons et huile de truffe" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Tartufata <em>la forestière</em></h3>
+            <p class="pizza-card__ingredients">Base crème, fior di latte, champignons de Paris, huile de truffe d'Alba, persil plat.</p>
+            <span class="pizza-card__tag">Blanche</span>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-reveal data-reveal-delay="4">
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">20&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="./images/mortadella.jpg"
+                 alt="Pizza Mortadella avec pistache et burrata" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Mortadella e Pistacchio <em>la lente</em></h3>
+            <p class="pizza-card__ingredients">Fior di latte, mortadelle de Bologne IGP, crème de pistache de Bronte, burrata des Pouilles.</p>
+            <span class="pizza-card__tag">Nouveauté</span>
+          </div>
+        </article>
+
+        <article class="pizza-card" data-reveal data-reveal-delay="5">
+          <div class="pizza-card__media">
+            <span class="pizza-card__price">19&nbsp;€</span>
+            <img class="pizza-card__img" loading="lazy"
+                 src="./images/prosciutto.jpg"
+                 alt="Pizza Prosciutto au jambon de Parme et roquette" />
+          </div>
+          <div class="pizza-card__body">
+            <h3 class="pizza-card__name">Prosciutto e Rucola <em>la fraîche</em></h3>
+            <p class="pizza-card__ingredients">San Marzano, fior di latte, jambon de Parme 18 mois, roquette, copeaux de Grana Padano.</p>
+            <span class="pizza-card__tag">Signature</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Full menu list -->
+      <div class="menu-grid">
+        <div data-reveal>
+          <h3 class="menu-col__title">
+            Rosse <span>Base tomate</span>
+          </h3>
+          <ul class="menu-list">
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Margherita"
+                data-tagline="La classique napolitaine"
+                data-category="Rossa · Base tomate"
+                data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Pizza_Margherita_stu_spivack.jpg/1280px-Pizza_Margherita_stu_spivack.jpg"
+                data-alt="Pizza Margherita au basilic frais"
+                data-ingredients="Tomates San Marzano DOP, fior di latte de Campanie, basilic frais cueilli du matin, huile d'olive extra vierge sicilienne. La pizza par laquelle tout commence."
+                data-price="14 €">
+              <p class="menu-item__name">Margherita</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">14&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, fior di latte, basilic, huile d'olive.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Marinara"
+                data-tagline="Sans fromage, l'essentiel"
+                data-category="Rossa · Base tomate"
+                data-img="./images/marinara.jpg"
+                data-alt="Pizza Marinara à l'ail et à l'origan"
+                data-ingredients="Tomates San Marzano DOP, ail rose de Lautrec en lamelles, origan de Sicile, huile d'olive. Sans fromage, comme à Naples. La plus simple, la plus radicale."
+                data-price="12 €">
+              <p class="menu-item__name">Marinara</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">12&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, ail, origan de Sicile, huile d'olive — sans fromage.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Diavola"
+                data-tagline="La piquante"
+                data-category="Rossa · Base tomate"
+                data-img="./images/diavola.jpg"
+                data-alt="Pizza Diavola au salami piquant"
+                data-ingredients="Tomates San Marzano, fior di latte, salami piquant 'Nduja de Calabre, huile pimentée maison infusée au piment d'Espelette. Relevée mais jamais brûlante."
+                data-price="17 €">
+              <p class="menu-item__name">Diavola</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">17&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, fior di latte, salami piquant de Calabre, huile pimentée.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Regina"
+                data-tagline="La rassurante"
+                data-category="Rossa · Base tomate"
+                data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/2014_Pizza_con_funghi_e_prosciutto_cotto_e_mozzarella_di_bufala.jpg/1280px-2014_Pizza_con_funghi_e_prosciutto_cotto_e_mozzarella_di_bufala.jpg"
+                data-alt="Pizza Regina au jambon et champignons"
+                data-ingredients="Tomates San Marzano, fior di latte, jambon cuit à l'os de la maison Conquet, champignons de Paris frais émincés, huile d'olive. Le classique qui ne déçoit jamais."
+                data-price="16 €">
+              <p class="menu-item__name">Regina</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">16&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, fior di latte, jambon cuit, champignons de Paris.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Capricciosa"
+                data-tagline="La généreuse"
+                data-category="Rossa · Base tomate"
+                data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Pizza_capricciosa.jpg/1280px-Pizza_capricciosa.jpg"
+                data-alt="Pizza Capricciosa garnie d'artichauts et d'olives"
+                data-ingredients="Tomates San Marzano, fior di latte, jambon cuit, artichauts marinés à l'huile, champignons frais, olives Taggiasche. Quatre saveurs en harmonie."
+                data-price="18 €">
+              <p class="menu-item__name">Capricciosa</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">18&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, fior di latte, jambon, artichauts, champignons, olives noires.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Napoli"
+                data-tagline="L'iodée"
+                data-category="Rossa · Base tomate"
+                data-img="./images/napoli.jpg"
+                data-alt="Pizza Napoli aux anchois et câpres"
+                data-ingredients="Tomates San Marzano, anchois de Cetara à l'huile, câpres en saumure de Pantelleria, origan de Sicile. Sans fromage. Pour ceux qui aiment la mer."
+                data-price="15 €">
+              <p class="menu-item__name">Napoli</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">15&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, anchois de Cetara, câpres de Pantelleria, origan.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Bufala"
+                data-tagline="La généreuse"
+                data-category="Rossa · Base tomate"
+                data-img="./images/bufala.png"
+                data-alt="Pizza Bufala à la mozzarella di bufala et tomates cerises"
+                data-ingredients="Tomates San Marzano, mozzarella di bufala campana DOP (déposée à la sortie du four), tomates cerises confites au thym, basilic frais, huile d'olive. Notre best-seller."
+                data-price="19 €">
+              <p class="menu-item__name">Bufala</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">19&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, bufala DOP, tomates cerises, basilic.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Prosciutto e Rucola"
+                data-tagline="La fraîche"
+                data-category="Rossa · Base tomate"
+                data-img="./images/prosciutto.jpg"
+                data-alt="Pizza au jambon de Parme et roquette"
+                data-ingredients="Tomates San Marzano, fior di latte, jambon de Parme 18 mois affiné (déposé après cuisson), roquette sauvage, copeaux de Grana Padano 24 mois, filet d'huile d'olive."
+                data-price="19 €">
+              <p class="menu-item__name">Prosciutto e Rucola</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">19&nbsp;€</span>
+              <p class="menu-item__ingredients">San Marzano, fior di latte, Parme 18 mois, roquette, Grana Padano.</p>
+            </li>
+
+          </ul>
+        </div>
+
+        <div data-reveal data-reveal-delay="1">
+          <h3 class="menu-col__title">
+            Bianche <span>Base crème</span>
+          </h3>
+          <ul class="menu-list">
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Quattro Formaggi"
+                data-tagline="Quatre fromages, quatre régions"
+                data-category="Bianca · Base crème"
+                data-img="./images/quattro-formaggi.jpg"
+                data-alt="Pizza Quattro Formaggi fondante aux quatre fromages"
+                data-ingredients="Base crème fraîche, fior di latte, gorgonzola DOP de Lombardie, parmesan 24 mois d'Émilie-Romagne, taleggio DOP. Sans tomate, comme la tradition."
+                data-price="18 €">
+              <p class="menu-item__name">Quattro Formaggi</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">18&nbsp;€</span>
+              <p class="menu-item__ingredients">Fior di latte, gorgonzola DOP, parmesan 24 mois, taleggio.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Tartufata"
+                data-tagline="La forestière"
+                data-category="Bianca · Base crème"
+                data-img="./images/tartufata.jpg"
+                data-alt="Pizza Tartufata aux champignons et truffe"
+                data-ingredients="Base crème, fior di latte, champignons de Paris poêlés à l'ail, huile de truffe d'Alba en fin de cuisson, persil plat frais. Une bombe d'umami."
+                data-price="20 €">
+              <p class="menu-item__name">Tartufata</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">20&nbsp;€</span>
+              <p class="menu-item__ingredients">Crème, fior di latte, champignons, huile de truffe d'Alba, persil.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Carbonara"
+                data-tagline="Comme à Rome"
+                data-category="Bianca · Base crème"
+                data-img="./images/carbonara.jpg"
+                data-alt="Pizza Carbonara avec œuf et guanciale"
+                data-ingredients="Base crème, fior di latte, guanciale (joue de porc séchée), jaune d'œuf bio cassé à la sortie du four, pecorino romano DOP râpé, poivre noir fraîchement moulu."
+                data-price="18 €">
+              <p class="menu-item__name">Carbonara</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">18&nbsp;€</span>
+              <p class="menu-item__ingredients">Crème, fior di latte, guanciale, jaune d'œuf, pecorino, poivre noir.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Mortadella e Pistacchio"
+                data-tagline="La lente"
+                data-category="Bianca · Base crème"
+                data-img="./images/mortadella.jpg"
+                data-alt="Pizza à la mortadelle et pistache de Bronte"
+                data-ingredients="Fior di latte, mortadelle IGP de Bologne en tranches fines (déposée après cuisson), crème de pistache de Bronte (Sicile), burrata des Pouilles, éclats de pistache torréfiés."
+                data-price="20 €">
+              <p class="menu-item__name">Mortadella e Pistacchio</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">20&nbsp;€</span>
+              <p class="menu-item__ingredients">Fior di latte, mortadelle IGP, crème de pistache de Bronte, burrata.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Vegetariana"
+                data-tagline="La maraîchère"
+                data-category="Bianca · Base crème"
+                data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Pizza_vegetariana_on_a_wooden_rustic_table_with_raw_vegetables_%2849255585361%29.jpg/1280px-Pizza_vegetariana_on_a_wooden_rustic_table_with_raw_vegetables_%2849255585361%29.jpg"
+                data-alt="Pizza végétarienne aux légumes grillés"
+                data-ingredients="Fior di latte, courgettes grillées, aubergines confites, poivrons rouges rôtis, oignons rouges de Tropea caramélisés, huile d'olive et basilic frais."
+                data-price="16 €">
+              <p class="menu-item__name">Vegetariana</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">16&nbsp;€</span>
+              <p class="menu-item__ingredients">Fior di latte, courgettes grillées, aubergines, poivrons, oignons rouges.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Calzone Brace"
+                data-tagline="Notre signature pliée"
+                data-category="Bianca · Pliée au four"
+                data-img="./images/calzone.jpg"
+                data-alt="Calzone pliée au four à bois"
+                data-ingredients="Pâte pliée et fermée au four. Garniture : ricotta de brebis fraîche, fior di latte, jambon cuit, champignons sautés. Sauce tomate San Marzano servie à part pour tremper."
+                data-price="18 €">
+              <p class="menu-item__name">Calzone Brace</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">18&nbsp;€</span>
+              <p class="menu-item__ingredients">Pizza fermée : ricotta de brebis, fior di latte, jambon, champignons. Sauce tomate à part.</p>
+            </li>
+
+            <li class="menu-item" role="button" tabindex="0"
+                data-name="Tonno e Cipolla"
+                data-tagline="Méditerranéenne"
+                data-category="Bianca · Base crème"
+                data-img="./images/tonno.jpg"
+                data-alt="Pizza au thon et oignons rouges"
+                data-ingredients="Fior di latte, thon Genovese à l'huile d'olive, oignons rouges de Tropea, câpres en saumure, olives Taggiasche, filet d'huile d'olive en sortie de four."
+                data-price="16 €">
+              <p class="menu-item__name">Tonno e Cipolla</p>
+              <span class="menu-item__plus" aria-hidden="true">+</span>
+              <span class="menu-item__price">16&nbsp;€</span>
+              <p class="menu-item__ingredients">Fior di latte, thon Genovese, oignons rouges de Tropea, câpres.</p>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+      <p class="menu-note" data-reveal>
+        Toutes nos pizzas sont préparées avec une farine semi-complète moulue sur pierre,
+        levain naturel, fermentation 72 heures, cuisson au feu de bois (chêne de Bourgogne).
+        Origines disponibles sur demande.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── PRATIQUE ─────────── -->
+  <section class="section section--bg-soft" id="pratique">
+    <div class="container">
+      <header class="section__head">
+        <div data-reveal>
+          <span class="section__label">Pratique</span>
+          <h2 class="section__title">Venir,<br><em>réserver.</em></h2>
+        </div>
+        <p class="section__lede" data-reveal data-reveal-delay="1">
+          On accueille sur réservation et sans. À l'heure de pointe, mieux vaut appeler.
+          La salle compte trente couverts, plus la terrasse l'été.
+        </p>
+      </header>
+
+      <div class="info-layout">
+
+        <!-- Left: visual -->
+        <div class="info-visual" data-reveal>
+          <img class="info-visual__img" loading="lazy"
+               src="./images/four-pizzas.webp"
+               alt="Le four à bois et les pizzas du service" />
+          <span class="info-visual__badge">
+            <span class="info-visual__badge-dot" aria-hidden="true"></span>
+            Ouvert ce soir · 19h–23h
+          </span>
+          <p class="info-visual__caption">Le four est allumé tous les jours dès 11h30.</p>
+        </div>
+
+        <!-- Right: info card -->
+        <div class="info-card" data-reveal data-reveal-delay="1">
+
+          <div class="info-card__phone-block">
+            <p class="info-card__label">Pour réserver</p>
+            <a class="info-card__phone" href="tel:+33788445511">
+              07 88 44 55 11
+              <span class="info-card__phone-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="info-card__row">
+            <div>
+              <p class="info-card__label">Adresse</p>
+              <p class="info-card__value">
+                14 rue des Capucins<br>
+                69001 Lyon
+              </p>
+              <p class="info-card__sub">Pentes de la Croix-Rousse — Métro Hôtel de Ville</p>
+            </div>
+            <div>
+              <p class="info-card__label">Email</p>
+              <p class="info-card__value">
+                <a href="mailto:contact@brace-lyon.fr">contact@brace-lyon.fr</a>
+              </p>
+              <p class="info-card__sub">Réponse sous 24h, ou par téléphone.</p>
+            </div>
+          </div>
+
+          <div class="info-card__hours">
+            <p class="info-card__label">Horaires</p>
+            <div class="hours-table">
+              <div class="hours-row"><span class="hours-row__day">Lundi</span><span class="hours-row__hours hours-row--closed">Fermé</span></div>
+              <div class="hours-row"><span class="hours-row__day">Mardi → Jeudi</span><span class="hours-row__hours">12h – 14h&nbsp;·&nbsp;19h – 22h30</span></div>
+              <div class="hours-row"><span class="hours-row__day">Vendredi</span><span class="hours-row__hours">12h – 14h&nbsp;·&nbsp;19h – 23h</span></div>
+              <div class="hours-row"><span class="hours-row__day">Samedi</span><span class="hours-row__hours">12h – 14h30&nbsp;·&nbsp;19h – 23h</span></div>
+              <div class="hours-row"><span class="hours-row__day">Dimanche</span><span class="hours-row__hours">19h – 22h</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Full-width Google Map -->
+      <div class="map-block" data-reveal>
+        <span class="map-block__pin">14 rue des Capucins, Lyon</span>
+        <iframe class="map-frame"
+          src="https://maps.google.com/maps?q=14%20rue%20des%20Capucins%2069001%20Lyon&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Carte Google Maps — 14 rue des Capucins, 69001 Lyon"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── AVIS ─────────── -->
+  <section class="section section--dark" id="avis">
+    <div class="container">
+      <header class="section__head">
+        <div data-reveal>
+          <span class="section__label">Avis Google</span>
+          <h2 class="section__title">Ce qu'on en dit<em>.</em></h2>
+        </div>
+        <p class="section__lede" data-reveal data-reveal-delay="1">
+          Quelques retours récents. On lit tout, on répond à chacun.
+        </p>
+      </header>
+
+      <div class="reviews-header" data-reveal>
+        <div class="reviews-score">
+          <div class="reviews-score__big">4,8</div>
+          <div class="reviews-score__meta">
+            <div class="reviews-score__stars" aria-label="4,8 étoiles sur 5">★★★★★</div>
+            <div class="reviews-score__count">Basé sur 187 avis Google</div>
+          </div>
+        </div>
+        <a class="reviews-source" href="#" rel="noopener">
+          <span class="google-g" aria-hidden="true">G</span>
+          Voir tous les avis sur Google
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="reviews-grid">
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__head">
+            <div class="review-avatar av-1">CR</div>
+            <div class="review-meta">
+              <span class="review-name">Camille R.</span>
+              <span class="review-date">il y a 2 semaines</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 sur 5">★★★★★</div>
+          <p class="review-text">
+            Sans doute la meilleure pizza de Lyon. La pâte est aérienne, légèrement
+            croustillante sur les bords, fondante au centre. Le service est attentionné
+            sans être envahissant. À refaire absolument.
+          </p>
+        </article>
+
+        <article class="review-card" data-reveal data-reveal-delay="1">
+          <div class="review-card__head">
+            <div class="review-avatar av-2">MB</div>
+            <div class="review-meta">
+              <span class="review-name">Mehdi B.</span>
+              <span class="review-date">il y a 1 mois</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 sur 5">★★★★★</div>
+          <p class="review-text">
+            La Tartufata m'a vraiment marqué. Le four à bois fait clairement la
+            différence sur la cuisson. Mention spéciale pour la sélection de vins
+            italiens au verre, très bien conseillée.
+          </p>
+        </article>
+
+        <article class="review-card" data-reveal data-reveal-delay="2">
+          <div class="review-card__head">
+            <div class="review-avatar av-3">SM</div>
+            <div class="review-meta">
+              <span class="review-name">Sophie M.</span>
+              <span class="review-date">il y a 3 semaines</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="4 sur 5">★★★★<span class="dim">★</span></div>
+          <p class="review-text">
+            Excellente adresse, produits soignés. Petite déception sur l'attente le
+            samedi soir (45 min), mais la qualité dans l'assiette vaut le coup.
+            Pensez à réserver le week-end.
+          </p>
+        </article>
+
+        <article class="review-card" data-reveal data-reveal-delay="3">
+          <div class="review-card__head">
+            <div class="review-avatar av-4">AD</div>
+            <div class="review-meta">
+              <span class="review-name">Antoine D.</span>
+              <span class="review-date">il y a 1 mois</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 sur 5">★★★★★</div>
+          <p class="review-text">
+            Margherita parfaite. Les San Marzano sont vraiment goûteuses, la mozza
+            fondante, le basilic frais. On sent que les produits sont travaillés
+            avec exigence. Cadre intimiste et chaleureux.
+          </p>
+        </article>
+
+        <article class="review-card" data-reveal data-reveal-delay="4">
+          <div class="review-card__head">
+            <div class="review-avatar av-5">LK</div>
+            <div class="review-meta">
+              <span class="review-name">Lina K.</span>
+              <span class="review-date">il y a 2 mois</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 sur 5">★★★★★</div>
+          <p class="review-text">
+            Équipe sympathique, addition très raisonnable pour ce niveau de qualité.
+            La Diavola est généreuse et bien relevée, le tiramisu maison conclut
+            parfaitement le repas.
+          </p>
+        </article>
+
+        <article class="review-card" data-reveal data-reveal-delay="5">
+          <div class="review-card__head">
+            <div class="review-avatar av-6">JF</div>
+            <div class="review-meta">
+              <span class="review-name">Julien F.</span>
+              <span class="review-date">il y a 1 semaine</span>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 sur 5">★★★★★</div>
+          <p class="review-text">
+            Une vraie pizza napolitaine, comme à Naples. La pâte fermentée 72h est
+            incomparable. La Bufala mérite à elle seule le détour à Lyon. Bravo
+            à toute l'équipe.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PHOTOS ─────────── -->
+  <section class="section" id="photos">
+    <div class="container">
+      <header class="section__head">
+        <div data-reveal>
+          <span class="section__label">Photos</span>
+          <h2 class="section__title">Dans la salle,<br>près du four<em>.</em></h2>
+        </div>
+        <p class="section__lede" data-reveal data-reveal-delay="1">
+          Quelques images du lieu, des pizzas qui sortent du four, et des soirées
+          qui finissent un peu plus tard que prévu.
+        </p>
+      </header>
+
+      <div class="gallery" data-reveal>
+        <a class="gal-item g1" href="#">
+          <img loading="lazy"
+               src="./images/pizzaiolo.jpg"
+               alt="Le pizzaïolo en cuisine, garniture finale d'une pizza">
+          <span class="gal-caption">Le pizzaïolo au travail</span>
+        </a>
+        <a class="gal-item g2" href="#">
+          <img loading="lazy"
+               src="./images/four-pizzas.webp"
+               alt="Le four à bois en service, pizzas sur le passe">
+          <span class="gal-caption">Sortie de four, service du soir</span>
+        </a>
+        <a class="gal-item g3" href="#">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=1200&q=80&auto=format&fit=crop"
+               alt="Margherita à la sortie du four">
+          <span class="gal-caption">Margherita, fraîche</span>
+        </a>
+        <a class="gal-item g4" href="#">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1571066811602-716837d681de?w=1000&q=80&auto=format&fit=crop"
+               alt="Pizza à l'œuf et olives noires">
+          <span class="gal-caption">Pizza à l'œuf, olives</span>
+        </a>
+        <a class="gal-item g5" href="#">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=1000&q=80&auto=format&fit=crop"
+               alt="Pizza forestière aux champignons et tomates cerises">
+          <span class="gal-caption">Forestière, du jour</span>
+        </a>
+        <a class="gal-item g6" href="#">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1528137871618-79d2761e3fd5?w=1400&q=80&auto=format&fit=crop"
+               alt="Pizza fraîche à la roquette">
+          <span class="gal-caption">À la roquette, sortie de four</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FOOTER ─────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__row">
+        <div>
+          <p class="footer__brand">Brace.</p>
+          <p class="footer__tag">
+            Pizzeria napolitaine au feu de bois. Lyon, depuis 2022.
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Adresse</h4>
+          <p>14 rue des Capucins<br>69001 Lyon</p>
+          <p style="margin-top:10px;">
+            <a href="tel:+33788445511">07 88 44 55 11</a><br>
+            <a href="mailto:contact@brace-lyon.fr">contact@brace-lyon.fr</a>
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Horaires</h4>
+          <p>Mardi → Samedi<br>12h – 14h30 · 19h – 23h</p>
+          <p style="margin-top:10px;">Dimanche · 19h – 22h<br>Lundi · fermé</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Brace — Tous droits réservés.</span>
+        <span>Photos : Unsplash · Site conçu à Lyon</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─────────── PIZZA MODAL ─────────── -->
+  <dialog class="pizza-modal" id="pizza-modal" aria-labelledby="pm-title">
+    <button class="pizza-modal__close" id="pm-close" aria-label="Fermer">×</button>
+    <div class="pizza-modal__inner">
+      <div class="pizza-modal__media">
+        <img id="pm-img" src="" alt="" />
+      </div>
+      <div class="pizza-modal__content">
+        <span class="pizza-modal__category" id="pm-category"></span>
+        <h3 class="pizza-modal__title" id="pm-title"></h3>
+        <p class="pizza-modal__tagline" id="pm-tagline"></p>
+        <div class="pizza-modal__divider"></div>
+        <p class="pizza-modal__label">Ingrédients</p>
+        <p class="pizza-modal__ingredients" id="pm-ingredients"></p>
+        <div class="pizza-modal__foot">
+          <div>
+            <span class="pizza-modal__price-label">Prix</span>
+            <span class="pizza-modal__price" id="pm-price"></span>
+          </div>
+          <a class="pizza-modal__cta" href="tel:+33788445511">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Sticky nav background on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 20) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal on scroll
+    const reveal = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveal.forEach(el => io.observe(el));
+    } else {
+      reveal.forEach(el => el.classList.add('in'));
+    }
+
+    // Pizza modal
+    const modal = document.getElementById('pizza-modal');
+    const pmImg = document.getElementById('pm-img');
+    const pmTitle = document.getElementById('pm-title');
+    const pmCategory = document.getElementById('pm-category');
+    const pmTagline = document.getElementById('pm-tagline');
+    const pmIngredients = document.getElementById('pm-ingredients');
+    const pmPrice = document.getElementById('pm-price');
+    const pmClose = document.getElementById('pm-close');
+
+    function openPizza(item) {
+      pmImg.src = item.dataset.img;
+      pmImg.alt = item.dataset.alt || item.dataset.name;
+      pmTitle.textContent = item.dataset.name;
+      pmCategory.textContent = item.dataset.category;
+      pmTagline.textContent = item.dataset.tagline;
+      pmIngredients.textContent = item.dataset.ingredients;
+      pmPrice.textContent = item.dataset.price;
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+    }
+
+    function closePizza() {
+      if (typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
+    }
+
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => openPizza(item));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPizza(item);
+        }
+      });
+    });
+
+    pmClose.addEventListener('click', closePizza);
+    modal.addEventListener('click', (e) => {
+      const rect = modal.querySelector('.pizza-modal__inner').getBoundingClientRect();
+      const clickedInside =
+        e.clientX >= rect.left && e.clientX <= rect.right &&
+        e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if (!clickedInside) closePizza();
+    });
+  </script>
+</body>
+</html>
